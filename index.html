@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceID Pro - Advanced Facial Recognition Platform</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <header class="header">
+            <div class="container">
+                <div class="nav">
+                    <div class="logo">
+                        <span class="logo-icon">🎯</span>
+                        <span class="logo-text">FaceID Pro</span>
+                    </div>
+                    <div class="nav-actions">
+                        <button class="btn btn--outline" onclick="showSignIn()">Sign In</button>
+                        <button class="btn btn--primary" onclick="showSignUp()">Sign Up</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Advanced Facial Recognition
+                        <span class="gradient-text">Made Simple</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Discover connections across social platforms with cutting-edge AI technology.
+                        Upload photos and find Instagram, LinkedIn &amp; Facebook profiles instantly.
+                    </p>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg" onclick="showSignUp()">Get Started Free</button>
+                        <button class="btn btn--outline btn--lg" onclick="showDemo()">View Demo</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <section class="features">
+            <div class="container">
+                <div class="features-grid" id="features-grid">
+                    <!-- Features will be loaded by JavaScript -->
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Sign Up Page -->
+    <div id="signup-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <button class="back-btn" onclick="showLanding()">&larr; Back</button>
+                    <h2>Create Account</h2>
+                    <p>Join FaceID Pro to start discovering connections</p>
+                </div>
+                
+                <form class="auth-form" id="signup-form">
+                    <div class="form-group">
+                        <label class="form-label" for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" class="form-control" required>
+                        <div class="error-message" id="signup-email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signup-username">Username</label>
+                        <input type="text" id="signup-username" class="form-control" required>
+                        <div class="error-message" id="signup-username-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signup-firstname">First Name</label>
+                        <input type="text" id="signup-firstname" class="form-control" required>
+                        <div class="error-message" id="signup-firstname-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signup-lastname">Last Name</label>
+                        <input type="text" id="signup-lastname" class="form-control" required>
+                        <div class="error-message" id="signup-lastname-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signup-password">Password</label>
+                        <input type="password" id="signup-password" class="form-control" required>
+                        <div class="error-message" id="signup-password-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signup-confirm">Confirm Password</label>
+                        <input type="password" id="signup-confirm" class="form-control" required>
+                        <div class="error-message" id="signup-confirm-error"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--full-width">
+                        <span id="signup-btn-text">Create Account</span>
+                        <span id="signup-spinner" class="spinner hidden"></span>
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" onclick="showSignIn()">Sign in</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sign In Page -->
+    <div id="signin-page" class="page">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header">
+                    <button class="back-btn" onclick="showLanding()">&larr; Back</button>
+                    <h2>Welcome Back</h2>
+                    <p>Sign in to your FaceID Pro account</p>
+                </div>
+                
+                <form class="auth-form" id="signin-form">
+                    <div class="form-group">
+                        <label class="form-label" for="signin-email">Email or Username</label>
+                        <input type="text" id="signin-email" class="form-control" required>
+                        <div class="error-message" id="signin-email-error"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signin-password">Password</label>
+                        <input type="password" id="signin-password" class="form-control" required>
+                        <div class="error-message" id="signin-password-error"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn--primary btn--full-width">
+                        <span id="signin-btn-text">Sign In</span>
+                        <span id="signin-spinner" class="spinner hidden"></span>
+                    </button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" onclick="showSignUp()">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="page">
+        <div class="dashboard-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <span class="logo-icon">🎯</span>
+                        <span class="logo-text">FaceID Pro</span>
+                    </div>
+                </div>
+                
+                <nav class="sidebar-nav">
+                    <a href="#" class="nav-item active" onclick="showSection('upload')">
+                        <span class="nav-icon">📤</span>
+                        <span class="nav-label">Upload</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSection('archive')">
+                        <span class="nav-icon">📁</span>
+                        <span class="nav-label">Archive</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="showSection('settings')">
+                        <span class="nav-icon">⚙️</span>
+                        <span class="nav-label">Settings</span>
+                    </a>
+                </nav>
+                
+                <div class="sidebar-footer">
+                    <div class="user-profile" id="user-profile">
+                        <div class="user-avatar">👤</div>
+                        <div class="user-info">
+                            <div class="user-name" id="user-name">Loading...</div>
+                            <div class="user-email" id="user-email">Loading...</div>
+                        </div>
+                    </div>
+                    <button class="btn btn--outline btn--sm" onclick="signOut()">Sign Out</button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <!-- Upload Section -->
+                <div id="upload-section" class="section active">
+                    <div class="section-header">
+                        <h1>Upload &amp; Analyze</h1>
+                        <p>Upload an image to discover social profiles and contact information</p>
+                    </div>
+                    
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-icon">📁</div>
+                            <h3>Drag &amp; Drop Your Image</h3>
+                            <p>or click to browse files</p>
+                            <input type="file" id="file-input" accept="image/*" hidden>
+                            <button class="btn btn--primary" onclick="chooseFile()">Choose File</button>
+                        </div>
+                    </div>
+                    
+                    <div id="image-preview" class="image-preview hidden">
+                        <div class="preview-container">
+                            <img id="preview-image" src="" alt="Preview">
+                            <div class="preview-info">
+                                <h3>Image Preview</h3>
+                                <div class="image-details" id="image-details"></div>
+                            </div>
+                        </div>
+                        
+                        <form class="metadata-form" id="metadata-form">
+                            <div class="form-group">
+                                <label class="form-label" for="image-name">Image Name</label>
+                                <input type="text" id="image-name" class="form-control" placeholder="Enter a name for this image">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="image-location">Location</label>
+                                <input type="text" id="image-location" class="form-control" placeholder="Where was this taken?">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" for="image-description">Description</label>
+                                <textarea id="image-description" class="form-control" placeholder="Add a description (optional)" rows="3"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="profile-firstname">First Name</label>
+                                <input type="text" id="profile-firstname" class="form-control" placeholder="Your first name (for CSV)">
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label" for="profile-lastname">Last Name</label>
+                                <input type="text" id="profile-lastname" class="form-control" placeholder="Your last name (for CSV)">
+                            </div>
+                            
+                            <button type="button" class="btn btn--primary btn--lg" onclick="analyzeImage()">
+                                <span id="analyze-btn-text">🤖 Analyze Image</span>
+                                <span id="analyze-spinner" class="spinner hidden"></span>
+                            </button>
+                        </form>
+                    </div>
+                    
+                    <div id="analysis-results" class="analysis-results hidden">
+                        <h2>Analysis Results</h2>
+                        <div id="results-content"></div>
+                        <button class="btn btn--success btn--lg" onclick="saveToArchive()">
+                            💾 Save to Archive
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Archive Section -->
+                <div id="archive-section" class="section">
+                    <div class="section-header">
+                        <h1>Analysis Archive</h1>
+                        <p>View and manage your saved facial recognition analyses</p>
+                    </div>
+                    
+                    <div class="archive-controls">
+                        <div class="search-box">
+                            <input type="text" id="archive-search" class="form-control" placeholder="Search by name, location, or date...">
+                            <button class="btn btn--outline" onclick="searchArchive()">🔍</button>
+                        </div>
+                    </div>
+                    
+                    <div class="archive-grid" id="archive-grid">
+                        <!-- Archive items will be loaded by JavaScript -->
+                    </div>
+                    
+                    <div id="archive-empty" class="empty-state hidden">
+                        <div class="empty-icon">📁</div>
+                        <h3>No Analyses Yet</h3>
+                        <p>Upload and analyze your first image to see it here</p>
+                        <button class="btn btn--primary" onclick="showSection('upload')">Upload Image</button>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settings-section" class="section">
+                    <div class="section-header">
+                        <h1>Settings</h1>
+                        <p>Manage your profile and preferences</p>
+                    </div>
+                    
+                    <div class="settings-content">
+                        <div class="settings-card">
+                            <h3>Profile Settings</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="profile-username">Username</label>
+                                    <input type="text" id="profile-username" class="form-control">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label" for="profile-email">Email</label>
+                                    <input type="email" id="profile-email" class="form-control">
+                                </div>
+                                
+                                <button type="submit" class="btn btn--primary">Update Profile</button>
+                            </form>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3>Privacy Settings</h3>
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <input type="checkbox" id="privacy-social" checked>
+                                    <span class="checkmark"></span>
+                                    Enable social media search
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <input type="checkbox" id="privacy-email" checked>
+                                    <span class="checkmark"></span>
+                                    Include email discovery
+                                </label>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">
+                                    <input type="checkbox" id="privacy-archive" checked>
+                                    <span class="checkmark"></span>
+                                    Save analysis history
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="settings-card">
+                            <h3>Analysis Preferences</h3>
+                            <div class="setting-item">
+                                <label class="setting-label">Confidence Threshold</label>
+                                <input type="range" id="confidence-threshold" min="50" max="99" value="75" class="slider">
+                                <span class="slider-value" id="confidence-value">75%</span>
+                            </div>
+                            
+                            <div class="setting-item">
+                                <label class="setting-label">Max Results per Platform</label>
+                                <input type="range" id="max-results" min="1" max="10" value="5" class="slider">
+                                <span class="slider-value" id="results-value">5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modal for Archive Details -->
+    <div id="archive-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Analysis Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Disclaimer Modal -->
+    <div id="disclaimer-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Consent to Upload and Process Images</h3>
+                <button class="modal-close" onclick="closeDisclaimer()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>
+                By proceeding, you confirm that you own or have lawful permission to upload the selected image(s) and any associated metadata. You grant FaceID Pro permission to process the image for analysis purposes and to store upload details (including filename, size, and basic metadata) together with your account information in a CSV file. You acknowledge that this demo stores files locally on the server (uploads directory) and is not encrypted. Do not upload sensitive or confidential content. Results shown are simulated and may be inaccurate. By checking the box below and clicking Agree, you give FaceID Pro permission to process, store, and display the uploaded content in your dashboard. You may remove items from your archive at any time; removing items from the archive does not guarantee removal from backups or logs. Use of this demo is at your own risk. If you do not agree, close this dialog and do not proceed.
+                </p>
+                <div class="form-group" style="margin-top: 12px;">
+                    <label class="setting-label">
+                        <input type="checkbox" id="disclaimer-agree">
+                        <span class="checkmark"></span>
+                        I have read and agree to the terms above
+                    </label>
+                </div>
+                <div style="display:flex; gap:12px; margin-top: 12px;">
+                    <button class="btn btn--outline" onclick="closeDisclaimer()">Cancel</button>
+                    <button class="btn btn--primary" onclick="confirmDisclaimer()">Agree</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
